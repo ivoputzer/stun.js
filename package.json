@@ -1,23 +1,61 @@
 {
   "name": "stun.js",
-  "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",
-  "version": "0.0.0-draft.0",
-  "private": false,
-  "description": "is a RFC-5389 compatible STUN server.",
-  "main": "index.js",
-  "scripts": {
-    "test": "m.test"
-  },
+  "version": "0.1.0",
+  "description": "Batteries-included RFC 8489 STUN client, NAT behavior prober, embeddable Binding server, and CLI built on @dgram/stun",
   "license": "MIT",
+  "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "stun": "./bin/stun.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ivoputzer/node-stun.js.git"
+    "url": "git+https://github.com/ivoputzer/stun.js.git"
   },
-  "keywords": [
-    "stun"
-  ],
   "bugs": {
-    "url": "https://github.com/ivoputzer/node-stun.js/issues"
+    "url": "https://github.com/ivoputzer/stun.js/issues"
   },
-  "homepage": "https://github.com/ivoputzer/node-stun.js#readme"
+  "homepage": "https://github.com/ivoputzer/stun.js#readme",
+  "keywords": [
+    "stun",
+    "rfc8489",
+    "rfc5780",
+    "nat",
+    "webrtc",
+    "ice",
+    "udp",
+    "dgram",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "lcov": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info"
+  },
+  "dependencies": {
+    "@dgram/stun": "^0.1.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "neostandard": "^0.12.0"
+  }
 }
