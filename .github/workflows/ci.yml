@@ -14,5 +14,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  node:
-    uses: codin-gg/.github/.github/workflows/ci-node.yml@main
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  lcov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lcov
+      - uses: coverallsapp/github-action@v2
+        continue-on-error: true
+        with:
+          file: lcov.info
+
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.node.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - { version: 24, experimental: false }
+          - { version: 26, experimental: false }
+          - { version: 27, experimental: true }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node.version }}
+          allow-alpha: ${{ matrix.node.experimental }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
