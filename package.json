@@ -1,6 +1,6 @@
 {
   "name": "stun.js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Batteries-included RFC 8489 STUN client, NAT behavior prober, embeddable Binding server, and CLI built on @dgram/stun",
   "license": "MIT",
   "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com> (https://github.com/ivoputzer)",

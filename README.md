@@ -14,9 +14,10 @@ Batteries-included ES2026 **RFC 8489 STUN** client, **RFC 5780**-style NAT behav
 npm install stun.js
 ```
 
-Zero third-party runtime dependencies—built exclusively on `@dgram/stun` plus Node.js built-ins (`node:dgram`, `node:net`, `node:tls`, `node:dns/promises`, `node:crypto`, `node:util`), with native ES2026 explicit resource management (`await using` / `[Symbol.asyncDispose]`) and strict `#private` class encapsulation.
+Zero third-party runtime dependencies—built exclusively on `@dgram/stun` plus Node.js built-ins (`node:dgram`, `node:net`, `node:tls`, `node:dns/promises`, `node:crypto`, `node:util`), with native ES2026 explicit resource management and strict class encapsulation.
 
-> **Architecture Note:** `stun.js` re-exports every sans-I/O wire primitive from [`@dgram/stun`](https://github.com/codin-gg/dgram/tree/main/packages/stun) (`encodeStun`, `decodeStun`, `isStunPacket`, `encodeXorMappedAddress`, `decodeXorMappedAddress`, `IceLiteAgent`, etc.) and layers transport, RTO retransmission, TCP/TLS framing, NAT probing, an embeddable server, and a CLI on top. If you only need the pure sans-I/O wire codec without socket I/O, depend on `@dgram/stun` directly.
+> [!NOTE]
+> `stun.js` re-exports every sans-I/O wire primitive from [`@dgram/stun`](https://github.com/codin-gg/dgram/tree/main/packages/stun) (`encodeStun`, `decodeStun`, `isStunPacket`, `encodeXorMappedAddress`, `decodeXorMappedAddress`, `IceLiteAgent`, etc.) and layers transport, RTO retransmission, TCP/TLS framing, NAT probing, an embeddable server, and a CLI on top. If you only need the pure sans-I/O wire codec without socket I/O, depend on `@dgram/stun` directly.
 
 ## Quick Start
 
@@ -111,4 +112,4 @@ npm run lcov   # Node.js test runner with coverage gates and lcov.info output
 
 ## License
 
-MIT © Ivo von Putzer Reibegg <ivo.putzer@gmail.com>
+[MIT](./LICENSE)
